@@ -1,3 +1,3 @@
 import { Home } from './(page)/Home'
-const page = () => { return <Home /> }
-export default page
+export const metadata = { title: "Trang chủ" };
+export default function page() { return <Home /> }

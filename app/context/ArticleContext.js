@@ -11,6 +11,8 @@ export const ArticleProvider = ({ children }) => {
     const [article, setArticle] = useState([])
     const [articleHidden, setArticleHidden] = useState([])
     const [articleNoHidden, setArticleNoHidden] = useState([])
+    const [category, setCategory] = useState([])
+
     const [newArticle, setNewArticle] = useState({
         format: "",
         name: "",
@@ -38,19 +40,20 @@ export const ArticleProvider = ({ children }) => {
     }
     //READ
     useEffect(() => {
-        //all Article
         axios.get('http://localhost:8080/product')
             .then(res => setArticle(res.data.data))
             .catch(err => toast.error(err.message))
-        //Article !Hide
-        axios.get("http://localhost:8080/product/NoHide")
+        axios.get("http://localhost:8080/product/nohide")
             .then(res => setArticleNoHidden(res.data.data))
             .catch(err => toast.error(err.message))
-        //Article Hide
-        axios.get("http://localhost:8080/product/Hide")
+        axios.get("http://localhost:8080/product/hide")
             .then(res => setArticleHidden(res.data.data))
             .catch(err => toast.error(err.message))
-    }, [article || articleHidden || articleNoHidden])
+        axios.get("http://localhost:8080/product/hide")
+            .then(res => setCategory(res.data.data))
+            .catch(err => console.error(err))
+
+    }, [article || articleHidden || articleNoHidden || category || categoryHidden || categoryNoHidden])
     //CREATE
     const HandleCreate = async (e) => {
         e.preventDefault()
@@ -67,7 +70,7 @@ export const ArticleProvider = ({ children }) => {
                 content: "",
                 hide: false
             })
-            router.push('/')
+            router.push('/article/all')
             setInterval(() => {
                 window.location.reload()
             }, 200);
@@ -80,7 +83,7 @@ export const ArticleProvider = ({ children }) => {
     const HandleHide = async (id, hide) => {
         try {
             const res = await axios.put(`http://localhost:8080/product/state/${id}`, { hide })
-            setArticle(prev => prev.map(a=>a._id === id ? res.data.data : a))
+            setArticle(prev => prev.map(a => a._id === id ? res.data.data : a))
             toast.success("Article was updated")
         }
         catch (err) {
@@ -100,23 +103,23 @@ export const ArticleProvider = ({ children }) => {
             toast.error(err.message || 'Lỗi')
         }
     }
-
     return (
         <ArticleContext.Provider
             value={{
-                HandleDelete,
-                HandleCreate,
+                HandleChange,
+                HandleDialog,
                 HandleMouseEnter,
                 HandleMouseLeave,
-                HandleChange,
                 HandleContentChange,
+                HandleCreate,
+                HandleDelete,
                 HandleHide,
-                HandleDialog,
                 articleHidden,
                 articleNoHidden,
+                article,
+                category,
                 selectedId,
                 newArticle,
-                article,
                 content,
                 dialog
             }}>

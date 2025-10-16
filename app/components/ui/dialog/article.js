@@ -1,9 +1,9 @@
 "use client"
 
 import { useContext } from "react"
-import { ArticleContext } from "../../context/ArticleContext"
+import { ArticleContext } from "../../../context/ArticleContext"
 
-const Dialog = () => {
+export const ArticleDialog = () => {
     const { HandleDialog, HandleDelete, selectedId } = useContext(ArticleContext)
     return (
         <div className='z-40 w-full h-screen  flex justify-center items-center absolute top-0 right-0'>
@@ -18,4 +18,4 @@ const Dialog = () => {
     )
 }
 
-export default Dialog
+

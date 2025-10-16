@@ -1,13 +1,13 @@
 "use client"
 
 import { useContext } from "react"
-import { ArticleContext } from "../../../context/ArticleContext"
-import Sidebar from "../../../components/layout/Sidebar"
-import { AddArticleButton } from "../../../components/ui/button"
-import { ArticleTable } from "../../../components/ui/table"
-import Title from "../../../components/layout/Title"
-import Dialog from "../../../components/ui/dialog"
-export default function All() {
+import { ArticleContext } from "../../../../context/ArticleContext"
+import Sidebar from "../../../../components/layout/Sidebar"
+import { AddArticleButton } from "../../../../components/ui/button"
+import { ArticleTableInActive } from "../../../../components/ui/table/article/articleInactive"
+import Title from "../../../../components/layout/Title"
+import { ArticleDialog } from "../../../../components/ui/dialog/article"
+export default function Inactive() {
   const { dialog } = useContext(ArticleContext)
   return (
     <div className="w-full h-screen flex justify-center items-center">
@@ -18,12 +18,12 @@ export default function All() {
             <AddArticleButton />
           </span>
           <div className="w-full h-full flex flex-col items-center justify-center gap-0">
-            <Title name="Quản Lý Bài Viết" />
-            <ArticleTable />
+            <Title name="Quản Lý Bài Viết Bị Ẩn" />
+            <ArticleTableInActive />
           </div>
         </div>
       </div>
-      {dialog ? <Dialog /> : <></>}
+      {dialog ? <ArticleDialog /> : <></>}
     </div>
   );
 }

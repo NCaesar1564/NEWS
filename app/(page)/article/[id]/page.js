@@ -1,4 +1,13 @@
 import Article from './Article'
-const page = () => { return <Article /> }
+export async function generateMetadata({ params, searchParams }, parent) {
+    const id = (await params).id
+    const post = await fetch(`http://localhost:8080/product/${id}`)
+        .then((res) => res.json()
+        )
 
-export default page
+    return {
+        title: post.name,
+        description: post.description,
+    }
+}
+export default function page() { return <Article /> }

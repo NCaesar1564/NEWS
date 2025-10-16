@@ -5,18 +5,29 @@ import Field from '../../../components/ui/field'
 import Link from '../../../components/ui/link'
 import { ArticleContext } from '../../../context/ArticleContext'
 import { SubmitButton } from '../../../components/ui/button'
+import { CategoryContext } from '../../../context/CategoryContext'
 const AddArticle = () => {
-  const { HandleCreate } = useContext(ArticleContext);
-
+  const { HandleCreate, HandleChange } = useContext(ArticleContext);
+  const { categoryNoHidden } = useContext(CategoryContext)
   return (
     <form className='min-w-full flex flex-col justify-center items-center gap-4' onSubmit={HandleCreate}>
-      <Link first="article" second="add" />
+      <Link first="bài báo" second="thêm" href={'/article/all'} />
       <div className='flex flex-col items-center w-full gap-y-4'>
-        <Field type="number" placeholder="Số định dạng" disabled={false} name="format"/>
-        <Field type="text" placeholder="tên bài viết" disabled={false} name="name"/>
-        <Field type="text" placeholder="mô tả" disabled={false} name="description"/>
-        <Field type="text" placeholder="hình ảnh" disabled={false} name="image"/>
-        <Field type="text" placeholder="tác giả" disabled={false} name="author"/>
+        <Field type="text" placeholder="tên bài viết" name="name" />
+        <Field type="text" placeholder="mô tả" name="description" />
+        <select className='w-[70%] h-12 border outline-none rounded-md'
+          name='category'
+          defaultValue=""
+          onChange={HandleChange}
+          required
+        >
+          <option>Danh mục</option>
+          {categoryNoHidden.map((c) => (
+            <option value={c._id} key={c._id} >{c.name}</option>
+          ))}
+        </select>
+        <Field type="text" placeholder="hình ảnh" name="image" />
+        <Field type="text" placeholder="tác giả" name="author" />
       </div>
       <TinyMCEEditor />
       <div>

@@ -6,7 +6,7 @@ const AddArticleButton = () => {
 }
 const AddCategoryButton = () => {
   return (
-    <a href={`/category/add/`} className='border text-nowrap'>Thêm danh mục</a>
+    <a href={`/category/add/`} className='border text-nowrap h-6 p-2 font-bold rounded-xl bg-green-400'>Thêm danh mục</a>
   )
 }
 //create S.T.
