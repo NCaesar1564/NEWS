@@ -1,13 +1,23 @@
 import Article from './Article'
-export async function generateMetadata({ params, searchParams }, parent) {
-    const id = (await params).id
-    const post = await fetch(`http://localhost:8080/product/${id}`)
-        .then((res) => res.json()
-        )
 
-    return {
-        title: post.name,
-        description: post.description,
-    }
+export const dynamic = 'force-dynamic'
+
+export async function generateMetadata({ params }) {
+  const { id } = params
+
+  const res = await fetch(`http://localhost:8080/product/${id}`, {
+    cache: 'no-store',
+  })
+
+  const data = await res.json()
+  const product = Array.isArray(data?.data) ? data.data[0] : data?.data
+
+  return {
+    title: product?.name || 'Sản phẩm',
+    description: product?.description || 'Không có mô tả',
+  }
 }
-export default function page() { return <Article /> }
+
+export default function Page() {
+  return <Article />
+}
