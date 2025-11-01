@@ -1,27 +1,31 @@
 {
-  "name": "news_1",
-  "version": "0.1.0",
-  "private": true,
+  "name": "news-backend",
+  "version": "1.0.0",
+  "description": "Backend for Admin News Website using Express and MongoDB",
+  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NCaesar1564/Admin-news-website.git"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "backend",
+    "news"
+  ],
+  "license": "ISC",
   "dependencies": {
-    "@tinymce/tinymce-react": "^6.3.0",
-    "axios": "^1.12.2",
-    "next": "15.5.4",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-icon": "^1.0.0",
-    "react-icons": "^5.5.0",
-    "react-toastify": "^11.0.5"
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.2"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "24.5.2",
-    "@types/react": "19.1.14",
-    "tailwindcss": "^4",
-    "typescript": "5.9.2"
+    "nodemon": "^3.1.10"
   }
 }
